@@ -1247,12 +1247,15 @@ var profileView = document.getElementById('profileView');
     }
 })();
 
-document.getElementById('showSignup').addEventListener('click', function (e) { e.preventDefault(); loginView.style.display = 'none'; signupView.style.display = ''; });
-document.getElementById('showLogin').addEventListener('click', function (e) { e.preventDefault(); signupView.style.display = 'none'; loginView.style.display = ''; });
+function hideBottomNavs() { document.querySelectorAll('.bottom-nav').forEach(function(n) { n.style.display = 'none'; }); }
+function showBottomNavs() { document.querySelectorAll('.bottom-nav').forEach(function(n) { n.style.display = ''; }); }
+hideBottomNavs();
+document.getElementById('showSignup').addEventListener('click', function (e) { e.preventDefault(); loginView.style.display = 'none'; signupView.style.display = ''; hideBottomNavs(); });
+document.getElementById('showLogin').addEventListener('click', function (e) { e.preventDefault(); signupView.style.display = 'none'; loginView.style.display = ''; hideBottomNavs(); });
 document.getElementById('logoutBtn').addEventListener('click', function () { doLogout(); });
 document.getElementById('profileLogoutBtn').addEventListener('click', function () { doLogout(); });
 
-function doLogout() { localStorage.removeItem('currentUser'); dashboardView.style.display = 'none'; profileView.style.display = 'none'; loginView.style.display = 'none'; signupView.style.display = ''; document.querySelector('.login-container').style.maxWidth = '460px'; }
+function doLogout() { localStorage.removeItem('currentUser'); dashboardView.style.display = 'none'; profileView.style.display = 'none'; loginView.style.display = 'none'; signupView.style.display = ''; document.querySelector('.login-container').style.maxWidth = '460px'; hideBottomNavs(); }
 
 function openProfile() {
     var current = localStorage.getItem('currentUser'); if (!current) return; var user = JSON.parse(current);
@@ -1282,7 +1285,7 @@ function saveUsers(users) { localStorage.setItem('users', JSON.stringify(users))
 function setLoading(btn, loading, text) { var btnText = btn.querySelector('.btn-text'); var btnLoader = btn.querySelector('.btn-loader'); btn.disabled = loading; btnText.textContent = text; btnLoader.style.display = loading ? '' : 'none'; }
 
 function openDashboard(user) {
-    loginView.style.display = 'none'; signupView.style.display = 'none'; dashboardView.style.display = '';
+    loginView.style.display = 'none'; signupView.style.display = 'none'; dashboardView.style.display = ''; showBottomNavs();
     document.querySelector('.login-container').style.maxWidth = '480px';
     var last4 = user.phone.slice(-4);
     document.getElementById('avatarInitials').textContent = last4.slice(0, 2);
